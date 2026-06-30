@@ -58,7 +58,7 @@ accountSchema.methods.getBalance = async function () {
   if (balanceData.length === 0) {
     return 0;
   }
-  return balance.Data[0].balance;
+  return balanceData[0].balance;
 };
 accountSchema.index({ user: 1, status: 1 });
 export const accountModel = mongoose.model("account", accountSchema);

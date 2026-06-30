@@ -3,6 +3,7 @@ import express from "express";
 import authRouter from "./routes/auth.route.js";
 import accountRouter from "./routes/account.route.js";
 import cookieParser from "cookie-parser";
+import transactionRouter from "./routes/transaction.route.js";
 const app = express();
 // Parse JSON bodies
 app.use(express.json());
@@ -15,6 +16,9 @@ app.use("/api/auth", authRouter);
 
 // Account route
 app.use("/api/accounts", accountRouter);
+
+// Transaction routes
+app.use("/api/transactions", transactionRouter);
 
 export default app;
 

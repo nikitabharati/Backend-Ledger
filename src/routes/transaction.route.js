@@ -1,8 +1,13 @@
 import express, { Router } from "express";
-import { authMiddleware } from "../middlewares/auth.middleware.js";
-import { createTransaction } from "../Controllers/transaction.controller.js";
+import {
+  authMiddleware,
+  authSystemMiddleware,
+} from "../middlewares/auth.middleware.js";
+import {
+  createTransaction,
+  createInitialTransactionFunds,
+} from "../Controllers/transaction.controller.js";
 
-import { Route } from "react-router-dom";
 const transactionRouter = express.Router();
 
 /**  Transaction router
@@ -11,5 +16,13 @@ const transactionRouter = express.Router();
  **/
 
 transactionRouter.post("/", authMiddleware, createTransaction);
+
+// Additional transaction route
+
+transactionRouter.post(
+  "/system/initialfunds",
+  authSystemMiddleware,
+  createInitialTransactionFunds
+);
 
 export default transactionRouter;

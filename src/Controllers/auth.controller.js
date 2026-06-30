@@ -1,4 +1,5 @@
 import { userModel } from "../Models/user.model.js";
+import tokenBlacklistModel from "../Models/blacklist.model.js";
 // import { sendRegistrationMail } from "../Services/email.service.js";
 // JWT PACKAGE
 import jwt from "jsonwebtoken";
@@ -71,4 +72,25 @@ async function userLoginController(req, res) {
     token,
   });
 }
-export { userRegisterController, userLoginController };
+
+/**  User Logout Controller
+ * POST /api/auth/logout
+ *  -Logout the user
+ */
+
+async function userLogoutController(req, res) {
+  const token =
+    req.cookies.jwttoken || req.headers.authorization?.split(" ")[1];
+
+  // Check if token not present
+  if (!token) {
+    return res.status(200).json("Successfully Logged out");
+  }
+
+  // Blacklist the token
+  res.clearCookie("jwttoken");
+  await tokenBlacklistModel.create({ token: token });
+  res.status(200).json("Successfully Logged out");
+}
+
+export { userRegisterController, userLoginController, userLogoutController };
